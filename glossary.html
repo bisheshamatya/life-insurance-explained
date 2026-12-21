@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary | Life Insurance Explained</title>
+<meta name="description" content="Life insurance explained simply, with a growing section on Nepal.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="glossary" data-updated="21 December 2026">
+<div class="site">
+<aside class="sidebar" id="sidebar"></aside>
+<main>
+<p class="kicker">Reference</p>
+<h1>Glossary</h1>
+<p class="lead">Every term marked with a dotted underline on this site, in plain words. To add one, open <code>assets/glossary.js</code> and copy a line.</p>
+<p><input id="q" type="search" placeholder="Search terms" style="font:inherit;font-size:17px;padding:8px 12px;width:100%;max-width:420px;border:1px solid var(--border);border-radius:8px;background:var(--surface-1);color:var(--text-primary)"></p>
+<div id="gl"></div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var G = window.GLOSSARY, groups = {};
+  Object.keys(G).forEach(function (k) { var e = G[k]; (groups[e.group] = groups[e.group] || []).push(e); });
+  function draw(q) {
+    q = (q || "").toLowerCase();
+    var html = "";
+    Object.keys(groups).forEach(function (g) {
+      var items = groups[g].filter(function (e) { return !q || (e.term + " " + e.short).toLowerCase().indexOf(q) >= 0; })
+        .sort(function (a, b) { return a.term.localeCompare(b.term); });
+      if (!items.length) return;
+      html += "<h2>" + g + '</h2><div class="table-wrap"><table>';
+      items.forEach(function (e) { html += '<tr><td style="width:32%"><b>' + e.term + "</b></td><td>" + e.short + (e.long ? " " + e.long : "") + "</td></tr>"; });
+      html += "</table></div>";
+    });
+    document.getElementById("gl").innerHTML = html || "<p>No match.</p>";
+  }
+  document.getElementById("q").addEventListener("input", function (e) { draw(e.target.value); });
+  draw("");
+});
+</script>
+</main>
+</div>
+<script src="assets/glossary.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

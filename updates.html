@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepal updates log | Life Insurance Explained</title>
+<meta name="description" content="Life insurance explained simply, with a growing section on Nepal.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="updates" data-updated="21 December 2026">
+<div class="site">
+<aside class="sidebar" id="sidebar"></aside>
+<main>
+<p class="kicker">Nepal</p>
+<h1>Nepal updates log</h1>
+<p class="lead">A running record of what changes in Nepal's life insurance industry: new rules, bonus declarations, quarterly results and rate moves. Newest first.</p>
+<div class="box analogy"><span class="label">How to add an update</span>Open <code>data/updates.js</code>, copy one block to the top of the list, and change the date, tag, title, text and source link. The page and the home page pick it up automatically.</div>
+<p id="filters"></p>
+<ul class="timeline" id="log"></ul>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var tags = ["All"].concat(Array.from(new Set(UPDATES.map(function (u) { return u.tag; }))));
+  var active = "All";
+  function draw() {
+    var ul = document.getElementById("log"); ul.innerHTML = "";
+    UPDATES.filter(function (u) { return active === "All" || u.tag === active; }).forEach(function (u) {
+      ul.insertAdjacentHTML("beforeend", '<li><div class="when">' + u.date + '<span class="tag">' + u.tag + '</span></div><div class="what">' + u.title + "</div><div>" + u.text + (u.src ? ' <a href="' + u.src + '">source</a>' : "") + "</div></li>");
+    });
+    document.getElementById("filters").innerHTML = tags.map(function (t) {
+      return '<button type="button" data-t="' + t + '" style="font:inherit;font-size:15px;margin:0 6px 6px 0;padding:4px 12px;border-radius:99px;border:1px solid var(--border);cursor:pointer;background:' + (t === active ? "var(--nepal-soft)" : "var(--surface-1)") + ';color:var(--text-primary)">' + t + "</button>";
+    }).join("");
+    document.querySelectorAll("#filters button").forEach(function (b) { b.onclick = function () { active = b.getAttribute("data-t"); draw(); }; });
+  }
+  draw();
+});
+</script>
+</main>
+</div>
+<script src="assets/glossary.js"></script>
+<script src="assets/charts.js"></script>
+<script src="data/updates.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

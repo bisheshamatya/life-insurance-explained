@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matching assets to promises (ALM) | Life Insurance Explained</title>
+<meta name="description" content="Life insurance explained simply, with a growing section on Nepal.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="alm" data-updated="21 December 2026">
+<div class="site">
+<aside class="sidebar" id="sidebar"></aside>
+<main>
+<p class="kicker">Chapter 3</p>
+<h1>Matching assets to promises</h1>
+<p class="lead">Asset-liability management, or ALM, asks one question: when interest rates fall, can the investments still pay what was promised? Insurers that match the length of their promises survive rate cycles. Those that fund long promises with short assets do not.</p>
+
+<div class="box oneline"><span class="label">In one line</span>Long promises need long assets; if your assets keep maturing while your promises run for decades, every fall in interest rates eats into your margin.</div>
+
+<div class="box analogy"><span class="label">Think of it like</span>Promising your child NRs. 10 lakh in 20 years, and saving for it in one-year fixed deposits. Each year you must reinvest at whatever the bank pays. If rates drop from 8% to 3%, your plan falls short, even though the promise has not changed. Locking in a 20-year bond at 8% on day one would have avoided that.</div>
+
+<h2>The mismatch in a picture</h2>
+<div class="diagram">
+<svg viewBox="0 0 860 230" role="img" aria-label="Long liabilities against short assets">
+  <text x="10" y="22" font-weight="600">Promises to policyholders</text>
+  <rect x="10" y="34" width="800" height="34" rx="6" class="node out"/>
+  <text x="20" y="56" class="muted">20 to 30 year endowments and whole life policies, fixed once bonuses are added</text>
+  <text x="10" y="106" font-weight="600">Typical Nepali assets</text>
+  <rect x="10" y="118" width="130" height="34" rx="6" class="node in"/><text x="75" y="140" text-anchor="middle" class="muted">FD 1 to 5 yrs</text>
+  <rect x="146" y="118" width="130" height="34" rx="6" class="node in"/><text x="211" y="140" text-anchor="middle" class="muted">reinvest at ?</text>
+  <rect x="282" y="118" width="130" height="34" rx="6" class="node in"/><text x="347" y="140" text-anchor="middle" class="muted">reinvest at ?</text>
+  <rect x="418" y="118" width="130" height="34" rx="6" class="node in"/><text x="483" y="140" text-anchor="middle" class="muted">reinvest at ?</text>
+  <rect x="554" y="118" width="130" height="34" rx="6" class="node in"/><text x="619" y="140" text-anchor="middle" class="muted">reinvest at ?</text>
+  <rect x="690" y="118" width="120" height="34" rx="6" class="node in"/><text x="750" y="140" text-anchor="middle" class="muted">reinvest at ?</text>
+  <text x="10" y="190" class="muted">Each question mark is a moment when the rate is reset by the market. The promise above never resets.</text>
+  <text x="10" y="212" class="muted">That exposure is called reinvestment risk.</text>
+</svg>
+</div>
+
+<h2>Three ideas you need</h2>
+<ul>
+  <li><b><span class="g" data-g="duration">Duration</span></b> measures how sensitive a value is to interest rates, roughly the average time until its cash arrives. A 25-year promise has long duration; a one-year deposit has short duration.</li>
+  <li><b><span class="g" data-g="gap">Duration gap</span></b> is asset duration minus liability duration. Life insurers usually have a negative gap, so a fall in rates raises the value of what they owe faster than the value of what they own. Korea's supervisor now requires insurers to disclose the gap under a plus or minus 100 bp shock (<a href="https://mbiz.heraldcorp.com/article/10962256">Herald Corp</a>).</li>
+  <li><b><span class="g" data-g="reinvest">Reinvestment risk</span></b> is the danger that money coming back from maturing investments has to go out again at lower rates.</li>
+</ul>
+
+<h2>How insurers match</h2>
+<div class="table-wrap"><table>
+<tr><th>Tool</th><th>What it does</th><th>What it needs</th></tr>
+<tr><td><span class="g" data-g="cfmatch">Cash-flow matching</span></td><td>Buy bonds whose payments line up with expected claims</td><td>A deep, long bond market. Used for annuities and closed books</td></tr>
+<tr><td>Duration matching (<span class="g" data-g="immunisation">immunisation</span>)</td><td>Keep asset and liability rate sensitivity close, inside a target band</td><td>Enough long assets to stretch duration</td></tr>
+<tr><td>Long government bonds</td><td>The base tool. Indian insurers hold paper out to 30 to 40 years</td><td>A government that issues long bonds regularly</td></tr>
+<tr><td>Derivatives</td><td>Swaps and swaptions abroad; in India, forward rate agreements and bond forwards lock in yields for future premiums</td><td>A working derivatives market and the skills to use it</td></tr>
+</table></div>
+<p class="src">India requires at least 25% of the life fund in central government securities and at least 50% in government and approved securities (<a href="https://www.oquilia.com/news/irdai-actuarial-finance-investment-functions-regulations-2024">IRDAI 2024</a>).</p>
+
+<h2>What to do when long bonds are scarce</h2>
+<ol class="steps">
+  <li><b>Shorten the promises.</b> Sell shorter terms, lower guarantees, and more protection.</li>
+  <li><b>Lengthen the assets.</b> Buy the longest government, development and bank subordinated bonds available and hold them to maturity.</li>
+  <li><b>Lower guarantees and bonus rates on new business,</b> priced on today's rates, not yesterday's.</li>
+  <li><b>Go offshore where allowed.</b> Taiwan did this at scale and swapped rate risk for large currency risk (<a href="https://www.taipeitimes.com/News/biz/archives/2025/02/15/2003831895">Taipei Times</a>).</li>
+</ol>
+
+<div class="tool" id="drift">
+  <h3>Why book yield falls slowly, then keeps falling</h3>
+  <p class="src" style="margin-top:0">Illustration. The fund holds old deposits at one rate, maturing in equal slices over the ladder length, and each slice is reinvested at today's rate. The old deposit rate and the required return are your assumptions; set them to what you believe.</p>
+  <div class="controls">
+    <label>Rate on old deposits <output id="o-old"></output><input type="range" id="old" min="4" max="12" step="0.25" value="8"></label>
+    <label>Rate on new money today <output id="o-new"></output><input type="range" id="new" min="1" max="8" step="0.25" value="2.75"></label>
+    <label>Years for old deposits to mature <output id="o-lad"></output><input type="range" id="lad" min="1" max="10" step="1" value="5"></label>
+    <label>Return the bonus needs <output id="o-req"></output><input type="range" id="req" min="2" max="10" step="0.25" value="7"></label>
+  </div>
+  <div id="driftchart"></div>
+  <p class="verdict" id="driftmsg"></p>
+</div>
+
+<h2>The capital rules that price the mismatch</h2>
+<div class="table-wrap"><table>
+<tr><th>Framework</th><th>Where</th><th>Effect on ALM</th></tr>
+<tr><td><span class="g" data-g="solvency2">Solvency II</span></td><td>EU, UK</td><td>A duration mismatch costs capital directly</td></tr>
+<tr><td><span class="g" data-g="ifrs17">IFRS 17</span></td><td>Global (Taiwan from 2026)</td><td>Shows the mismatch in reported equity; Taiwan expects more capital volatility (<a href="https://spglobal.com/ratings/en/research/articles/250410-taiwan-life-insurers-brace-for-rigorous-capital-resilience-tests-13463254">S&amp;P</a>)</td></tr>
+<tr><td>Ind AS 117</td><td>India, pending</td><td>ICICI Pru's board sought a one-year forbearance (<a href="https://www.multibagg.ai/market-pulse/articles/icici-fy26-92908">Multibagg</a>)</td></tr>
+<tr><td>Solvency margin</td><td>India</td><td>Factor based, 150% minimum; little ALM sensitivity; RBC pending</td></tr>
+<tr><td><span class="g" data-g="rbc">RBC and Solvency Directive</span> 2025 (2082), revised 2026</td><td>Nepal</td><td>Capital charges for credit, market, life, catastrophe and operational risk, plus <span class="g" data-g="orsa">ORSA</span>. Revision issued 4 August 2026 (<a href="https://nia.gov.np/law/risk-based-capital">NIA</a>)</td></tr>
+<tr><td><span class="g" data-g="nfrs17">NFRS 17</span></td><td>Nepal</td><td>Directive approved 12 July 2026; dividends limited to the lower of two profit measures (<a href="https://en.beemapost.com/2026/07/14043/">Beema Post</a>)</td></tr>
+</table></div>
+
+<div class="box nepal"><span class="label">What this means for Nepal</span>
+<p>Nepal is the extreme case. Of NRs. 911.98 Bn of investments at mid-July 2026, NRs. 665.54 Bn was long-term and NRs. 246.44 Bn short-term (<a href="https://en.beemapost.com/?p=14402">Beema Post</a>), but most of the long-term bucket is still term deposits of one to five years.</p>
+<p>Solvency ratios under RBC already show strain: SuryaJyoti fell from 3.00 to 1.65 during FY 2082/83, and LIC Nepal reported 1.6 for the year ended Asadh 2082. Public data cannot separate the method change from true deterioration.</p></div>
+
+<div class="quiz"><h3>Check yourself</h3>
+<details><summary>Why does a fall in rates hurt a life insurer with a negative duration gap?</summary>Its promises are longer than its assets, so their value rises more than the assets' value when rates fall. It also has to reinvest maturing assets at the lower rate.</details>
+<details><summary>Name two things an insurer can do if long bonds are not available.</summary>Shorten the promises (shorter terms, lower guarantees, more protection) and stretch assets as far as possible (longest bonds, long fixed-rate deposits, hold to maturity).</details>
+<details><summary>What did Taiwan trade away by investing offshore?</summary>It reduced interest-rate mismatch but took on large currency risk, which is expensive to hedge.</details>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function run() {
+    var o = +old.value, n = +document.getElementById("new").value, L = +lad.value, q = +req.value;
+    document.getElementById("o-old").textContent = o.toFixed(2) + "%";
+    document.getElementById("o-new").textContent = n.toFixed(2) + "%";
+    document.getElementById("o-lad").textContent = L;
+    document.getElementById("o-req").textContent = q.toFixed(2) + "%";
+    var pts = [];
+    for (var y = 0; y <= 10; y++) { var share = Math.min(1, y / L); pts.push([y, o * (1 - share) + n * share]); }
+    LIE.line(document.getElementById("driftchart"), {
+      title: "Average book yield of the fund, by year",
+      sub: "Year 0 is today. Dashed line: the return the bonus needs.",
+      xFmt: function (x) { return "Yr " + x; },
+      yFmt: function (v) { return v.toFixed(1) + "%"; },
+      series: [{ name: "Book yield", points: pts }],
+      refs: [{ y: q, label: "Needed " + q.toFixed(1) + "%" }]
+    });
+    var cross = pts.find(function (p) { return p[1] < q; });
+    document.getElementById("driftmsg").textContent = cross
+      ? "Book yield drops below the needed return in year " + cross[0] + " and settles at " + n.toFixed(2) + "% once every old deposit has matured. Bonuses set on today's book yield are set on a number that is still falling."
+      : "With these inputs the book yield stays above the needed return.";
+  }
+  ["old", "new", "lad", "req"].forEach(function (id) { document.getElementById(id).addEventListener("input", run); });
+  run();
+});
+</script>
+</main>
+</div>
+<script src="assets/glossary.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepal market today | Life Insurance Explained</title>
+<meta name="description" content="Life insurance explained simply, with a growing section on Nepal.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="nepal" data-updated="21 December 2026">
+<div class="site">
+<aside class="sidebar" id="sidebar"></aside>
+<main>
+<p class="kicker">Nepal</p>
+<h1>Nepal market today</h1>
+<p class="lead">Nepal's life insurers run an Asian-style participating savings book with very few tools to manage it. Most of the money sits in bank deposits that now pay about 2.75%, while declared bonus rates of NRs. 55 to 85 per 1,000 were set when yields were far higher.</p>
+
+<div class="box oneline"><span class="label">In one line</span>Nepali life insurers earn a spread on bank deposits, and that spread is shrinking faster than bonus rates can be cut.</div>
+
+<p class="src" id="asof"></p>
+<div class="stats" id="snapshot"></div>
+
+<h2 id="insurers">Listed life insurers, FY 2082/83</h2>
+<p>Unaudited fourth-quarter results for mid-July 2025 to mid-July 2026. Profit fell across most of the industry as fixed deposit income dropped.</p>
+<div id="profitchart"></div>
+<div class="table-wrap"><table id="insurertable"></table></div>
+<p class="src" id="insurersrc"></p>
+<div id="investchart"></div>
+
+<h2 id="bonus">Declared bonus rates</h2>
+<p>NRs. per 1,000 sum assured per year. Each line runs from the lowest to the highest rate declared across that insurer's plans. The years differ, so compare with care.</p>
+<div id="bonuschart"></div>
+<div class="table-wrap"><table id="bonustable"></table></div>
+<div class="box caution"><span class="label">Two things to notice</span>Rastriya Jeevan Beema is declaring bonuses on a valuation nearly a decade old. And headline rates cluster at NRs. 60 to 85 on long terms across insurers whose solvency and profit differ widely, which suggests competition sets bonuses as much as surplus does. Chapter 2 shows what these rates mean as a yearly return.</div>
+
+<h2 id="rules">The rules that shape the industry</h2>
+<ul class="timeline" id="rulelist"></ul>
+
+<h2>Risks over the next three to five years</h2>
+<ul>
+  <li><b>Interest rates.</b> Deposit rates near 2.75% may rise when credit demand recovers. That helps new money, but sharp rises lift surrenders as policyholders chase deposits. Book yield will keep falling for one to three years as high-rate deposits mature.</li>
+  <li><b>NFRS 17.</b> In force from July 2026. Expect changes to opening equity, a new <span class="g" data-g="csm">CSM</span> line and more volatile reported profit.</li>
+  <li><b>Risk-based capital.</b> The 2026 revision and NIA's review of implementation will set the real capital cost of shares and duration mismatch (<a href="https://en.beemapost.com/?p=14021">Beema Post</a>).</li>
+  <li><b>Mergers.</b> The NRs. 5 Bn paid-up rule drove the Himalayan Life and SuryaJyoti mergers. Merged insurers inherit mismatched bonus scales and asset books, and integration takes time.</li>
+  <li><b>NEPSE dependence.</b> The 15% share cap invites more market exposure just as deposit income falls. A NEPSE fall in a thin-income year would hit solvency and bonus capacity together.</li>
+  <li><b>Bank concentration.</b> With over 70% of assets in bank deposits, insurer solvency depends on bank asset quality, a risk that most insurers' reports do not show.</li>
+</ul>
+
+<h2 id="open">Open questions</h2>
+<p>Things the data does not settle yet. Update this list as answers arrive.</p>
+<ul id="openlist"></ul>
+
+<div class="box nepal"><span class="label">Where to go next</span>See the <a href="playbook.html">playbook</a> for what a well-run investment team should do about all this, and the <a href="updates.html">updates log</a> for news as it comes in.</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var N = NEPAL;
+  document.getElementById("asof").textContent = "Data as of " + N.asOf + ". Edit data/nepal.js to update this page.";
+  N.snapshot.forEach(function (t) {
+    document.getElementById("snapshot").insertAdjacentHTML("beforeend", '<div class="stat"><div class="v">' + t.value + '</div><div class="k">' + t.label + ' <a href="' + t.src + '">source</a></div></div>');
+  });
+  function f(v, d) { return v == null ? "n.v." : v.toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  var t = '<tr><th>Insurer</th><th class="n">Net profit (NRs. Mn)</th><th class="n">Change</th><th class="n">EPS (NRs.)</th><th class="n">BVPS (NRs.)</th><th class="n">P/E at filing</th><th class="n">Long-term investments (NRs. Bn)</th></tr>';
+  N.insurers.forEach(function (r) {
+    t += "<tr><td>" + r.name + (r.note ? '<br><span class="src">' + r.note + "</span>" : "") + '</td><td class="n">' + f(r.profit, 2) + '</td><td class="n">' + (r.yoy || "n.v.") + '</td><td class="n">' + f(r.eps, 2) + '</td><td class="n">' + f(r.bvps, 2) + '</td><td class="n">' + f(r.pe, 2) + '</td><td class="n">' + f(r.ltInvest, 2) + "</td></tr>";
+  });
+  document.getElementById("insurertable").innerHTML = t;
+  document.getElementById("insurersrc").innerHTML = "n.v. = not verified. Sources: " + N.insurerSources.map(function (s) { return '<a href="' + s[1] + '">' + s[0] + "</a>"; }).join(", ") + ".";
+  var withProfit = N.insurers.filter(function (r) { return r.profit != null; }).sort(function (a, b) { return b.profit - a.profit; });
+  LIE.hbar(document.getElementById("profitchart"), {
+    title: "Net profit, FY 2082/83 (NRs. Mn)",
+    sub: "Insurers with a verified figure. Change on the year shown beside each bar.",
+    fmt: function (v) { return v.toFixed(0); }, labelWidth: 190,
+    rows: withProfit.map(function (r) { return { label: r.name, value: r.profit, tag: r.yoy ? "(" + r.yoy + ")" : "", note: r.yoy ? "Change: " + r.yoy : "" }; })
+  });
+  var inv = N.insurers.filter(function (r) { return r.ltInvest != null; }).sort(function (a, b) { return b.ltInvest - a.ltInvest; });
+  LIE.hbar(document.getElementById("investchart"), {
+    title: "Long-term investments at mid-July 2026 (NRs. Bn)",
+    sub: "Nepal Life holds more than the next two combined.",
+    fmt: function (v) { return v.toFixed(0); }, labelWidth: 190,
+    rows: inv.map(function (r) { return { label: r.name, value: r.ltInvest, note: "NRs. " + r.ltInvest.toFixed(2) + " Bn" }; })
+  });
+  LIE.dumbbell(document.getElementById("bonuschart"), {
+    title: "Bonus rate range by insurer (NRs. per 1,000 per year)",
+    sub: "Lowest and highest rate across each insurer's plans, latest declaration found.",
+    min: 0, max: 100, step: 20, labelWidth: 210,
+    rows: N.bonus.map(function (b) { return { label: b.name, sub: b.year, low: b.low, high: b.high, note: b.detail }; })
+  });
+  var bt = "<tr><th>Insurer</th><th>Range</th><th>Year</th><th>Detail</th></tr>";
+  N.bonus.forEach(function (b) {
+    bt += "<tr><td>" + b.name + "</td><td>" + (b.low === b.high ? b.low : b.low + " to " + b.high) + "</td><td>" + b.year + "</td><td>" + (b.detail || "") + ' <a href="' + b.src + '">source</a></td></tr>';
+  });
+  document.getElementById("bonustable").innerHTML = bt;
+  N.rules.forEach(function (r) {
+    document.getElementById("rulelist").insertAdjacentHTML("beforeend", '<li><div class="when">' + r.date + '</div><div class="what">' + r.name + "</div><div>" + r.what + ' <a href="' + r.src + '">source</a></div></li>');
+  });
+  N.openItems.forEach(function (o) { document.getElementById("openlist").insertAdjacentHTML("beforeend", "<li>" + o + "</li>"); });
+});
+</script>
+</main>
+</div>
+<script src="assets/glossary.js"></script>
+<script src="assets/charts.js"></script>
+<script src="data/nepal.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

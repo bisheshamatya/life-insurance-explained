@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonuses, and what they really pay | Life Insurance Explained</title>
+<meta name="description" content="Life insurance explained simply, with a growing section on Nepal.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="bonus" data-updated="21 December 2026">
+<div class="site">
+<aside class="sidebar" id="sidebar"></aside>
+<main>
+<p class="kicker">Chapter 2</p>
+<h1>Bonuses, and what they really pay</h1>
+<p class="lead">A bonus of NRs. 70 per 1,000 sounds like a 7% return. It is not. This chapter explains how bonuses work, what they actually earn for a policyholder, and why that matters for the insurer.</p>
+
+<div class="box oneline"><span class="label">In one line</span>A reversionary bonus is a one-way ratchet: once declared it is guaranteed, so the bonus must be set at a level the investments can earn for decades.</div>
+
+<div class="box analogy"><span class="label">Think of it like</span>A salary raise. Easy to give in a good year, very hard to take back. A one-off festival bonus (terminal bonus) is different: you can skip it in a bad year without breaking a promise.</div>
+
+<h2>The three kinds of bonus</h2>
+<ul>
+  <li><b><span class="g" data-g="rb">Reversionary bonus.</span></b> Added to the sum assured every year and guaranteed once added. In Nepal it is declared per NRs. 1,000 of sum assured per year, after NIA approves the actuarial valuation (<a href="https://suryajyotilife.com/blog/bonus-rate-and-dividends-in-life-insurance-nepal">SuryaJyoti</a>).</li>
+  <li><b><span class="g" data-g="tb">Terminal bonus.</span></b> Paid only when the policy ends, and not promised in advance. It is the main smoothing tool in UK and Asian funds. Its misuse sank Equitable Life (Chapter 5).</li>
+  <li><b><span class="g" data-g="cashbonus">Cash bonus.</span></b> Paid out each year in cash. Common on Indian money-back plans.</li>
+</ul>
+
+<h2>Who decides the bonus</h2>
+<ol class="steps">
+  <li>The <span class="g" data-g="actuary">appointed actuary</span> values all the promises and works out the distributable <span class="g" data-g="surplus">surplus</span>.</li>
+  <li>The actuary recommends bonus rates to the board.</li>
+  <li>The regulator approves. In Nepal, bonuses are now computed under the Risk-Based Capital and Solvency Directive, 2025 (<a href="https://en.beemapost.com/2026/07/14043/">Beema Post</a>).</li>
+</ol>
+<p>How surplus is split between policyholders and shareholders also matters. In India, private insurers can pass at most one ninth of the policyholders' allocation to shareholders, so at most 10% of par surplus (<a href="https://www.courtkutchehry.com/bare-acts/insurance-regulatory-and-development-authority-distribution-of-surplus-regulations-2002">IRDA 2002</a>). The current Nepali split is not confirmed in a primary NIA source yet; it is on the <a href="nepal.html#open">open questions list</a>.</p>
+
+<h2>Why NRs. 70 per thousand is not 7%</h2>
+<p>The bonus is credited on the sum assured, not on the premiums paid. A 20-year policyholder pays a premium every year, and the bonus builds up on the full sum assured from day one. The fair way to compare it with a bank deposit is the <span class="g" data-g="irr">IRR</span>: the single yearly return that turns all the premiums into the final payout.</p>
+<p>Example: NRs. 1,000 sum assured, NRs. 60 bonus a year for 20 years gives NRs. 1,000 + 20 x 60 = NRs. 2,200 at maturity. If the premium is NRs. 50 a year, that works out to about 7.0% a year.</p>
+
+<div class="tool" id="calc">
+  <h3>Bonus to return calculator</h3>
+  <p class="src" style="margin-top:0">Illustration only. Assumes a premium paid at the start of each year, a simple reversionary bonus, and the payout at the end of the term. It ignores the cost of life cover, so the real investment return needed is higher. Premium levels are assumptions, not quoted tariffs.</p>
+  <div class="controls">
+    <label>Policy term (years) <output id="o-term"></output><input type="range" id="term" min="5" max="30" step="1" value="20"></label>
+    <label>Yearly premium per NRs. 1,000 sum assured <output id="o-prem"></output><input type="range" id="prem" min="25" max="150" step="1" value="55"></label>
+    <label>Reversionary bonus per 1,000 per year <output id="o-bon"></output><input type="range" id="bon" min="0" max="100" step="1" value="70"></label>
+    <label>Terminal bonus, % of sum assured <output id="o-tb"></output><input type="range" id="tb" min="0" max="100" step="5" value="0"></label>
+  </div>
+  <div class="result">
+    <div class="stat"><div class="v" id="r-mat"></div><div class="k">Payout at maturity per NRs. 1,000</div></div>
+    <div class="stat"><div class="v" id="r-paid"></div><div class="k">Total premiums paid</div></div>
+    <div class="stat"><div class="v" id="r-irr"></div><div class="k">Policyholder return (IRR) per year</div></div>
+  </div>
+  <div id="cmp"></div>
+  <p class="verdict" id="verdict"></p>
+</div>
+
+<h3>The same idea as a table</h3>
+<div class="table-wrap"><table>
+<tr><th>Yearly premium per NRs. 1,000</th><th class="n">Bonus NRs. 60 (payout NRs. 2,200)</th><th class="n">Bonus NRs. 70 (payout NRs. 2,400)</th></tr>
+<tr><td>NRs. 50</td><td class="n">about 7.0%</td><td class="n">about 7.8%</td></tr>
+<tr><td>NRs. 55</td><td class="n">about 6.3%</td><td class="n">about 7.0%</td></tr>
+<tr><td>NRs. 60</td><td class="n">about 5.5%</td><td class="n">about 6.2%</td></tr>
+</table></div>
+<p class="src">20-year endowment, simple reversionary bonus, no terminal bonus, cost of cover ignored.</p>
+
+<h2>Why the insurer must earn more than that</h2>
+<p>The investments have to cover the policyholder return and also expenses, commission, the shareholders' share of surplus and the capital the regulator requires. So the fund must earn more than the IRR above.</p>
+<p>Today new fixed deposits pay about 2.75% (<a href="https://nepsetrading.com/blog/falling-interest-income-puts-pressure-on-nepals-life-insurance-sector-despite">NEPSE Trading</a>) and one-year NRB bonds 2.5% to 2.7% (<a href="https://www.nrb.org.np/contents/uploads/2026/12/NRB-Bond-Update-upto-2083.08.22.pdf">NRB</a>). Older deposits still earn their higher locked-in rates, so the average <span class="g" data-g="bookyield">book yield</span> falls with a lag as they mature. Chapter 3 has a tool that shows that lag.</p>
+
+<h2>Testing whether a high bonus is earned</h2>
+<p>For any insurer, look at the last five valuation years:</p>
+<ol class="steps">
+  <li><b>Par fund yield:</b> par investment income divided by average par fund assets.</li>
+  <li><b>Bonus cost:</b> reversionary bonus declared divided by opening par liabilities.</li>
+  <li><b>Coverage:</b> par investment income minus expenses and claims strain, divided by bonus cost. Below 1.0x means the bonus is being paid from reserves.</li>
+  <li><b>Life fund against bonus:</b> if bonus additions grow faster than the life fund for two or more years, the fund is being run down.</li>
+  <li><b>Valuation surplus trend:</b> LIC Nepal's FY 2081/82 profit lacked a valuation surplus that had added NRs. 66.18 crore the year before (<a href="https://www.licnepal.com.np/wp-content/uploads/2025/08/4th-Quarter-Financials-81-82.pdf">LIC Nepal</a>). Big swings show how much profit depends on actuarial release.</li>
+  <li><b>Solvency trend:</b> SuryaJyoti's solvency ratio fell from 3.00 to 1.65 over FY 2082/83 while it offered one of the highest headline bonuses (<a href="https://nepsetrading.com/announcements/suryajyoti-life-insurance-quarterly-financial-results">SuryaJyoti Q4</a>).</li>
+</ol>
+
+<h2>The cost of cutting a bonus</h2>
+<ul>
+  <li>Equitable Life cut policy values in July 2001 after closing to new business, which led to a government inquiry (<a href="https://api.parliament.uk/historic-hansard/commons/2004/mar/08/equitable-life-inquiry-1">Hansard</a>).</li>
+  <li>In Japan, households cancelled policies and stopped buying after failed insurers cut guaranteed rates (<a href="https://japantimes.co.jp/news/1999/06/10/national/analysis-life-insurers-credibility-shaken">Japan Times</a>).</li>
+  <li>In Nepal, policyholders have called lower bonuses a breach of contract when agents had promised NRs. 50 per thousand (<a href="https://myrepublica.nagariknetwork.com/news/5550">Republica</a>).</li>
+</ul>
+<p>The lesson is to smooth on the way up: hold back part of good years' surplus as terminal bonus or a reserve, and keep reversionary rates at a level the long-run yield supports.</p>
+
+<div class="box nepal"><span class="label">What this means for Nepal</span>
+<p>Headline rates cluster at NRs. 60 to 85 on long terms across insurers whose balance sheets, solvency and profit differ widely. That suggests competition is setting bonuses as much as surplus is.</p>
+<p>Bonuses are also reported late. FY 2081/82 bonuses were approved in Mangsir 2082 (December 2025), so the yield fall of 2025/26 has not reached declared rates yet. FY 2082/83 declarations, now arriving, are the real test. Track them on the <a href="nepal.html#bonus">Nepal page</a>.</p></div>
+
+<div class="quiz"><h3>Check yourself</h3>
+<details><summary>A 20-year policy pays NRs. 60 premium per 1,000 and declares NRs. 70 bonus. Roughly what does the policyholder earn?</summary>About 6.2% a year, before the cost of cover. Try it in the calculator.</details>
+<details><summary>Why is a terminal bonus safer for the insurer than a reversionary bonus?</summary>A reversionary bonus becomes a guarantee once added. A terminal bonus is only paid at exit and can be cut in bad years without breaking a promise.</details>
+<details><summary>Why have falling deposit rates not yet shown up in Nepali bonus rates?</summary>Bonuses are declared about two years after the valuation year, and older deposits still earn higher locked-in rates.</details>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var ids = ["term", "prem", "bon", "tb"];
+  function irr(prem, n, payout) {
+    var lo = -0.99, hi = 1;
+    for (var k = 0; k < 200; k++) {
+      var r = (lo + hi) / 2, fv = 0;
+      for (var t = 0; t < n; t++) fv += prem * Math.pow(1 + r, n - t);
+      if (fv > payout) hi = r; else lo = r;
+    }
+    return (lo + hi) / 2;
+  }
+  function fmtN(v) { return "NRs. " + Math.round(v).toLocaleString("en-IN"); }
+  function run() {
+    var n = +term.value, p = +prem.value, b = +bon.value, tbp = +tb.value;
+    document.getElementById("o-term").textContent = n;
+    document.getElementById("o-prem").textContent = "NRs. " + p;
+    document.getElementById("o-bon").textContent = "NRs. " + b;
+    document.getElementById("o-tb").textContent = tbp + "%";
+    var payout = 1000 + b * n + 10 * tbp, paid = p * n, r = irr(p, n, payout);
+    document.getElementById("r-mat").textContent = fmtN(payout);
+    document.getElementById("r-paid").textContent = fmtN(paid);
+    document.getElementById("r-irr").textContent = (r * 100).toFixed(1) + "%";
+    LIE.hbar(document.getElementById("cmp"), {
+      title: "That return against what safe assets earn today",
+      sub: "Per year. The fund must beat the policyholder return, plus costs and capital.",
+      fmt: function (v) { return v.toFixed(1) + "%"; },
+      max: Math.max(8, Math.ceil(r * 100 + 1)),
+      labelWidth: 250,
+      rows: [
+        { label: "Your policyholder return", value: Math.max(0, r * 100), alt: true },
+        { label: "SBI Life par fund yield (India)", value: 7.19, note: "Q1 FY27, excluding unrealised gains" },
+        { label: "New fixed deposit (Nepal)", value: 2.75, note: "About 2.75% for new institutional money" },
+        { label: "One-year NRB bond (Nepal)", value: 2.6, note: "2.5% to 2.7%, Mangsir 2083 (midpoint shown)" }
+      ]
+    });
+    var gap = r * 100 - 2.75;
+    document.getElementById("verdict").textContent = gap > 0
+      ? "New money in a fixed deposit earns about " + gap.toFixed(1) + " percentage points less than this policy promises, before any costs. The gap has to be covered by older high-rate assets, riskier investments, reserves, or lower bonuses."
+      : "This policy promises less than new fixed deposits pay, so safe assets can support it with room for costs.";
+  }
+  ids.forEach(function (id) { document.getElementById(id).addEventListener("input", run); });
+  run();
+});
+</script>
+</main>
+</div>
+<script src="assets/glossary.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
